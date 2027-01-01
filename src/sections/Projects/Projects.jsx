@@ -385,6 +385,19 @@ function Projects() {
   }, [previewProject]);
 
   useEffect(() => {
+    const urls = [
+      ...FEATURED.flatMap((p) => [p.src, ...(p.screenshots || [])]),
+      ...moreProjects.flatMap((p) => [p.src, ...(p.screenshots || [])]),
+    ];
+    urls.forEach((src) => {
+      if (!src) return;
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
+  }, [moreProjects]);
+
+  useEffect(() => {
     if (previewSlides.length <= 1) return undefined;
     const timer = setTimeout(() => {
       setShotIdx((prev) => (prev + 1) % previewSlides.length);
@@ -531,7 +544,7 @@ function Projects() {
                   className={`${styles.indexRow} ${isActive ? styles.indexRowActive : ''}`}
                 >
                   <span className={styles.indexNum}>{num}</span>
-                  <img src={project.src} alt="" className={styles.rowIcon} loading="lazy" />
+                  <img src={project.src} alt="" className={styles.rowIcon} />
                   <div className={styles.rowText}>
                     <h4>{project.h3}</h4>
                     <span className={styles.rowMeta}>{project.category}</span>
