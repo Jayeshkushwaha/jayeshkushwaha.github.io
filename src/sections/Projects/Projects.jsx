@@ -556,114 +556,107 @@ function Projects() {
           {previewProject && (
             <div className={styles.previewPane}>
               <div className={styles.previewCard}>
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={previewProject.h3}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    className={styles.previewInner}
-                  >
-                    {previewSlides.length > 1 ? (
-                      <div className={styles.previewShotWrap}>
-                        <AnimatePresence mode="wait">
-                          {previewSlides[shotIdx % previewSlides.length].type === 'logo' ? (
-                            <motion.div
-                              key="preview-logo"
-                              className={styles.previewPhone}
-                              initial={{ opacity: 0, x: 16 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              exit={{ opacity: 0, x: -16 }}
-                              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                            >
-                              <div className={styles.previewIsland} />
-                              <div className={styles.previewScreen}>
-                                <img src={previewProject.src} alt={`${previewProject.h3} logo`} />
-                                <span className={styles.previewAppName}>{previewProject.h3}</span>
-                              </div>
-                            </motion.div>
-                          ) : (
-                            <motion.img
-                              key={`preview-shot-${shotIdx % previewSlides.length}`}
-                              src={previewSlides[shotIdx % previewSlides.length].src}
-                              alt={`${previewProject.h3} screenshot`}
-                              className={previewProject.landscapeShot ? styles.previewShotWide : styles.previewShotImg}
-                              initial={{ opacity: 0, x: 16 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              exit={{ opacity: 0, x: -16 }}
-                              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                            />
-                          )}
-                        </AnimatePresence>
-                        <div className={styles.featuredSlideNav}>
-                          <button
-                            type="button"
-                            aria-label="Previous slide"
-                            onClick={() => setShotIdx((prev) => (prev - 1 + previewSlides.length) % previewSlides.length)}
-                            className={styles.navCircle}
-                          >
-                            <ChevronLeft size={14} />
-                          </button>
-                          <div className={styles.shotDots}>
-                            {previewSlides.map((_, sIdx) => (
-                              <button
-                                key={sIdx}
-                                type="button"
-                                aria-label={sIdx === 0 ? 'Show app logo' : `Show screenshot ${sIdx}`}
-                                onClick={() => setShotIdx(sIdx)}
-                                className={`${styles.shotDot} ${(shotIdx % previewSlides.length) === sIdx ? styles.shotDotActive : ''}`}
-                              />
-                            ))}
-                          </div>
-                          <button
-                            type="button"
-                            aria-label="Next slide"
-                            onClick={() => setShotIdx((prev) => (prev + 1) % previewSlides.length)}
-                            className={styles.navCircle}
-                          >
-                            <ChevronRight size={14} />
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className={styles.previewPhone}>
-                        <div className={styles.previewIsland} />
-                        <div className={styles.previewScreen}>
-                          <img src={previewProject.src} alt={previewProject.h3} />
-                          <span className={styles.previewAppName}>{previewProject.h3}</span>
-                        </div>
-                      </div>
-                    )}
-
-                    <div className={styles.previewInfo}>
-                      <span className={styles.previewCat}>{previewProject.category}</span>
-                      <h4>{previewProject.h3}</h4>
-                      <p>{previewProject.p}</p>
-                      <div className={styles.previewTags}>
-                        {previewProject.tags.map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
-                      </div>
-                      {previewIsLive ? (
-                        <a
-                          href={previewProject.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.previewCta}
+                <motion.div
+                  key={previewProject.h3}
+                  initial={{ opacity: 0.45, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                  className={styles.previewInner}
+                >
+                  {previewSlides.length > 1 ? (
+                    <div className={styles.previewShotWrap}>
+                      {previewSlides[shotIdx % previewSlides.length].type === 'logo' ? (
+                        <motion.div
+                          key="preview-logo"
+                          className={styles.previewPhone}
+                          initial={{ opacity: 0.5, x: 10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                         >
-                          <span>Open live app</span>
-                          <ArrowUpRight size={15} />
-                        </a>
+                          <div className={styles.previewIsland} />
+                          <div className={styles.previewScreen}>
+                            <img src={previewProject.src} alt={`${previewProject.h3} logo`} />
+                            <span className={styles.previewAppName}>{previewProject.h3}</span>
+                          </div>
+                        </motion.div>
                       ) : (
-                        <span className={styles.previewSoon}>
-                          <Clock size={13} />
-                          <span>Coming soon</span>
-                        </span>
+                        <motion.img
+                          key={`preview-shot-${shotIdx % previewSlides.length}`}
+                          src={previewSlides[shotIdx % previewSlides.length].src}
+                          alt={`${previewProject.h3} screenshot`}
+                          className={previewProject.landscapeShot ? styles.previewShotWide : styles.previewShotImg}
+                          initial={{ opacity: 0.5, x: 10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        />
                       )}
+                      <div className={styles.featuredSlideNav}>
+                        <button
+                          type="button"
+                          aria-label="Previous slide"
+                          onClick={() => setShotIdx((prev) => (prev - 1 + previewSlides.length) % previewSlides.length)}
+                          className={styles.navCircle}
+                        >
+                          <ChevronLeft size={14} />
+                        </button>
+                        <div className={styles.shotDots}>
+                          {previewSlides.map((_, sIdx) => (
+                            <button
+                              key={sIdx}
+                              type="button"
+                              aria-label={sIdx === 0 ? 'Show app logo' : `Show screenshot ${sIdx}`}
+                              onClick={() => setShotIdx(sIdx)}
+                              className={`${styles.shotDot} ${(shotIdx % previewSlides.length) === sIdx ? styles.shotDotActive : ''}`}
+                            />
+                          ))}
+                        </div>
+                        <button
+                          type="button"
+                          aria-label="Next slide"
+                          onClick={() => setShotIdx((prev) => (prev + 1) % previewSlides.length)}
+                          className={styles.navCircle}
+                        >
+                          <ChevronRight size={14} />
+                        </button>
+                      </div>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                  ) : (
+                    <div className={styles.previewPhone}>
+                      <div className={styles.previewIsland} />
+                      <div className={styles.previewScreen}>
+                        <img src={previewProject.src} alt={previewProject.h3} />
+                        <span className={styles.previewAppName}>{previewProject.h3}</span>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className={styles.previewInfo}>
+                    <span className={styles.previewCat}>{previewProject.category}</span>
+                    <h4>{previewProject.h3}</h4>
+                    <p>{previewProject.p}</p>
+                    <div className={styles.previewTags}>
+                      {previewProject.tags.map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                    {previewIsLive ? (
+                      <a
+                        href={previewProject.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={styles.previewCta}
+                      >
+                        <span>Open live app</span>
+                        <ArrowUpRight size={15} />
+                      </a>
+                    ) : (
+                      <span className={styles.previewSoon}>
+                        <Clock size={13} />
+                        <span>Coming soon</span>
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
               </div>
             </div>
           )}
