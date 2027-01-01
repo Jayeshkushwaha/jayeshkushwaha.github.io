@@ -167,11 +167,11 @@ function AutoSlideShot({ logo, title, shots = [] }) {
 
   useEffect(() => {
     if (slides.length <= 1) return undefined;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setIdx((prev) => (prev + 1) % slides.length);
     }, 3200);
-    return () => clearInterval(timer);
-  }, [slides.length]);
+    return () => clearTimeout(timer);
+  }, [idx, slides.length]);
 
   const current = slides[idx % slides.length];
 
@@ -386,11 +386,11 @@ function Projects() {
 
   useEffect(() => {
     if (previewSlides.length <= 1) return undefined;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setShotIdx((prev) => (prev + 1) % previewSlides.length);
     }, 3200);
-    return () => clearInterval(timer);
-  }, [previewSlides.length, activeIndex]);
+    return () => clearTimeout(timer);
+  }, [shotIdx, previewSlides.length, activeIndex]);
 
   return (
     <section id="projects" className={styles.section}>

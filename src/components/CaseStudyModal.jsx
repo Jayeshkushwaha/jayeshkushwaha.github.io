@@ -32,11 +32,11 @@ function CaseStudyModal({ project, onClose }) {
 
   useEffect(() => {
     if (!hasShots) return undefined;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setSlide((s) => (s + 1) % slides.length);
     }, 3200);
-    return () => clearInterval(timer);
-  }, [hasShots, slides.length, project]);
+    return () => clearTimeout(timer);
+  }, [slide, hasShots, slides.length, project]);
 
   return (
     <AnimatePresence>
