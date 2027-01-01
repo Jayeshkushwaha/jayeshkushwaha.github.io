@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.9c5f3f99.css",
-    "main.js": "/static/js/main.7e31ea61.js",
+    "main.js": "/static/js/main.20ae56e9.js",
     "static/css/420.248b6bd1.chunk.css": "/static/css/420.248b6bd1.chunk.css",
     "static/js/420.f4e29791.chunk.js": "/static/js/420.f4e29791.chunk.js",
     "static/css/633.beda42fc.chunk.css": "/static/css/633.beda42fc.chunk.css",
@@ -11,13 +11,13 @@
     "static/css/413.15a9e660.chunk.css": "/static/css/413.15a9e660.chunk.css",
     "static/js/413.7c3cae0c.chunk.js": "/static/js/413.7c3cae0c.chunk.js",
     "static/media/IMG_1711.png": "/static/media/IMG_1711.73d518ecebaa147846e2.png",
+    "static/media/JayeshKushwaha_ReactNative_5YOE.pdf": "/static/media/JayeshKushwaha_ReactNative_5YOE.ca4026e94b5578ea96db.pdf",
     "static/media/wieved_1.jpg": "/static/media/wieved_1.f680dfdfc3a8408e433a.jpg",
     "static/media/nuvani.png": "/static/media/nuvani.2d64b757b7502c847ebd.png",
     "static/media/wieved_2.jpg": "/static/media/wieved_2.a7d0fcba268e3ad686b6.jpg",
     "static/media/wieved_3.jpg": "/static/media/wieved_3.ca4fdd23050f562e02b3.jpg",
     "static/media/athena_1.jpg": "/static/media/athena_1.73929f43f65e1babcaa2.jpg",
     "static/media/athena_3.jpg": "/static/media/athena_3.4d1bd47e52fcb0c11f03.jpg",
-    "static/media/JayeshKushwaha_ReactNative_5YOE.pdf": "/static/media/JayeshKushwaha_ReactNative_5YOE.47e1fa87d8ab2a1a2852.pdf",
     "static/media/athena_2.jpg": "/static/media/athena_2.6ded5a1d2b367528dcd8.jpg",
     "static/media/matchgeni.png": "/static/media/matchgeni.6762df4df772229289cc.png",
     "static/media/actorleague.png": "/static/media/actorleague.810a663b3fc39d510c30.png",
@@ -54,7 +54,7 @@
     "static/media/techugo.svg": "/static/media/techugo.ac46d1069767eb4434db83a3134a33a1.svg",
     "index.html": "/index.html",
     "main.9c5f3f99.css.map": "/static/css/main.9c5f3f99.css.map",
-    "main.7e31ea61.js.map": "/static/js/main.7e31ea61.js.map",
+    "main.20ae56e9.js.map": "/static/js/main.20ae56e9.js.map",
     "420.248b6bd1.chunk.css.map": "/static/css/420.248b6bd1.chunk.css.map",
     "420.f4e29791.chunk.js.map": "/static/js/420.f4e29791.chunk.js.map",
     "633.beda42fc.chunk.css.map": "/static/css/633.beda42fc.chunk.css.map",
@@ -66,6 +66,6 @@
   },
   "entrypoints": [
     "static/css/main.9c5f3f99.css",
-    "static/js/main.7e31ea61.js"
+    "static/js/main.20ae56e9.js"
   ]
 }
