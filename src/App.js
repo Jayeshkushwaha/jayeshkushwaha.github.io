@@ -1,7 +1,7 @@
 import './App.css';
 import { lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
-import { ScrollProgress, CustomCursor } from './components/WowEffects';
+import { ScrollProgress } from './components/WowEffects';
 import Hero from './sections/Hero/Hero';
 import ScrollToTop from './components/ScrollToTop';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -27,7 +27,6 @@ function App() {
   return (
     <ErrorBoundary>
       <ScrollProgress />
-      <CustomCursor />
       <Navbar />
       <ScrollToTop />
       <Hero />
