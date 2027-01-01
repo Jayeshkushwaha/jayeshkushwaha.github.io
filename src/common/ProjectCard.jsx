@@ -1,106 +1,71 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Clock } from 'lucide-react';
 import styles from '../sections/Projects/ProjectsStyles.module.css';
 
-function ProjectCard({ src, link, h3, p, github, demo, tags = [] }) {
-  const [imageLoading, setImageLoading] = useState(true);
+function ProjectCard({ index, src, link, h3, p, tags = [], category }) {
   const [imageError, setImageError] = useState(false);
-
-  const handleImageLoad = () => {
-    setImageLoading(false);
-  };
-
-  const handleImageError = () => {
-    setImageLoading(false);
-    setImageError(true);
-  };
-
-  const handleLinkClick = (e) => {
-    if (link === "#") {
-      e.preventDefault();
-      alert("This project is coming soon!");
-    }
-  };
+  const isLive = Boolean(link && link !== '#');
+  const num = index ? String(index).padStart(2, '0') : null;
 
   return (
-    <article className={styles.projectCard}>
-      <a href={link} target={link !== "#" ? "_blank" : undefined} rel="noopener noreferrer" style={{ textDecoration: 'none', color: 'inherit' }} onClick={handleLinkClick}>
-        <div style={{ position: 'relative', overflow: 'hidden', minHeight: '200px' }}>
-          {imageLoading && !imageError && (
-            <div className={styles.skeletonImage} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
-          )}
-          {!imageError && (
-            <img 
-              src={src} 
-              alt={`${h3} project screenshot`}
-              onLoad={handleImageLoad}
-              onError={handleImageError}
-              style={{ 
-                display: 'block',
-                width: '100%',
-                height: '200px',
-                objectFit: 'cover',
-                opacity: imageLoading ? 0 : 1,
-                transition: 'opacity 0.3s ease'
-              }}
+    <motion.article
+      className={styles.tile}
+      layout
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+      data-cursor={isLive ? 'Visit' : 'Soon'}
+    >
+      <a
+        href={isLive ? link : undefined}
+        target={isLive ? '_blank' : undefined}
+        rel={isLive ? 'noopener noreferrer' : undefined}
+        className={styles.tileLink}
+        onClick={!isLive ? (e) => e.preventDefault() : undefined}
+        style={{ cursor: isLive ? 'pointer' : 'default' }}
+      >
+        <div className={styles.tileMedia}>
+          {num && <span className={styles.tileNum}>{num}</span>}
+          {!imageError ? (
+            <img
+              src={src}
+              alt={`${h3} preview`}
+              onError={() => setImageError(true)}
               loading="lazy"
             />
+          ) : (
+            <span className={styles.fallback}>No preview</span>
           )}
-          {imageError && (
-            <div style={{ 
-              height: '200px', 
-              background: 'var(--surface-color)', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center',
-              color: 'var(--text-secondary)'
-            }}>
-              Image unavailable
-            </div>
+          {isLive ? (
+            <span className={styles.liveDot} title="Live link">
+              <ArrowUpRight size={14} />
+            </span>
+          ) : (
+            <span className={styles.soonBadge}>
+              <Clock size={11} />
+              <span>Coming soon</span>
+            </span>
           )}
         </div>
-        <div className={styles.projectContent}>
-          <h3>{h3}</h3>
-          <ul style={{ textAlign: 'left', paddingLeft: '20px', margin: '0 0 10px 0', fontSize: '1rem', color: 'var(--text-secondary)' }}>
-            {p.split(/(?<=[.!?])\s+/).map((sentence, index) => (
-              <li key={index} style={{ marginBottom: '6px' }}>{sentence}</li>
-            ))}
-          </ul>
-          {tags.length > 0 && (
-            <div className={styles.projectTags}>
-              {tags.map((tag, index) => (
-                <span key={index} className={styles.tag}>{tag}</span>
-              ))}
-            </div>
-          )}
+
+        <div className={styles.tileBody}>
+          <span className={styles.tileCat}>{category}</span>
+          <h4>{h3}</h4>
+          <p>{p}</p>
+          <div className={styles.tileFooter}>
+            {tags.length > 0 && (
+              <div className={styles.tileTags}>
+                {tags.slice(0, 3).map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </a>
-      {(github || demo) && (
-        <div className={styles.projectLinks}>
-          {github && (
-            <a 
-              href={github} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className={styles.projectLink}
-              onClick={(e) => e.stopPropagation()}
-            >
-              GitHub
-            </a>
-          )}
-          {demo && (
-            <a 
-              href={demo} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className={styles.projectLink}
-              onClick={(e) => e.stopPropagation()}
-            >
-              Live Demo
-            </a>
-          )}
-        </div>
-      )}
-    </article>
+    </motion.article>
   );
 }
 

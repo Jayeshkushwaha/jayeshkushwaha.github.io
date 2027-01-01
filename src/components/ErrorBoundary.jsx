@@ -18,31 +18,32 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div style={{
-          padding: '40px',
+          padding: '48px 24px',
           textAlign: 'center',
-          minHeight: '200px',
+          minHeight: '220px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          color: 'var(--text-color)'
+          color: 'var(--ink)'
         }}>
-          <h2 style={{ color: 'var(--error-color)', marginBottom: '16px' }}>
+          <h2 style={{ color: 'var(--accent)', marginBottom: '12px' }}>
             Oops! Something went wrong
           </h2>
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '24px' }}>
+          <p style={{ color: 'var(--muted)', marginBottom: '24px', maxWidth: '420px' }}>
             We're sorry for the inconvenience. Please try refreshing the page.
           </p>
           <button
+            type="button"
             onClick={() => window.location.reload()}
             style={{
               padding: '12px 24px',
-              background: 'var(--btn-color)',
-              color: 'var(--btn-text-color)',
+              background: 'var(--ink)',
+              color: 'var(--paper)',
               border: 'none',
-              borderRadius: 'var(--border-radius)',
+              borderRadius: '999px',
               cursor: 'pointer',
-              fontSize: '16px',
+              fontSize: '0.95rem',
               fontWeight: '600'
             }}
           >

@@ -1,64 +1,67 @@
+import { motion } from 'framer-motion';
 import styles from './SkillsStyles.module.css';
-import SkillList from '../../common/SkillList';
 
 function Skills() {
   const skillsData = [
     {
-      category: "Frontend & Mobile",
-      skills: ["React Native", "JavaScript", "TypeScript", "Redux", "React", "Tailwind CSS"]
+      num: '01',
+      category: 'Mobile & Core',
+      tone: 'toneWarm',
+      skills: ['React Native', 'TypeScript', 'JavaScript', 'Redux', 'Zustand', 'VisionCamera'],
     },
     {
-      category: "Backend & APIs",
-      skills: ["REST APIs", "Node.js", "Firebase", "WebSocket", "GraphQL"]
+      num: '02',
+      category: 'Backend & Real-Time',
+      tone: 'toneCool',
+      skills: ['REST APIs', 'Socket.IO', 'WebSocket', 'Firebase', 'FCM / Notifee', 'Node.js', 'GraphQL'],
     },
     {
-      category: "Development Tools",
-      skills: ["Git/GitHub", "GitLab", "Bitbucket", "Figma", "Crashlytics", "SonarQube"]
+      num: '03',
+      category: 'Payments & Global',
+      tone: 'toneMint',
+      skills: ['Stripe', 'Razorpay', 'In-App Purchases', 'i18next', 'Deep Linking', 'OTP / Social Auth'],
     },
     {
-      category: "Specialized Skills",
-      skills: ["Mapbox Integration", "Performance Optimization", "CI/CD", "Agile Development", "Code Review", "UI/UX Design"]
-    }
+      num: '04',
+      category: 'Tooling & Craft',
+      tone: 'toneInk',
+      skills: ['Cursor AI', 'Claude Code', 'Jest Testing', 'Git / GitHub', 'Bitbucket', 'Crashlytics'],
+    },
   ];
 
   return (
-    <section id="skills" className={styles.container}>
-      <div className={styles.header}>
-        <h1 className="sectionTitle">Technical Expertise</h1>
-        <p className={styles.subtitle}>
-          Comprehensive skill set built through 5 years of professional development
+    <section id="skills" className={styles.section}>
+      <div className="sectionHeader">
+        <span className="sectionEyebrow">Capabilities</span>
+        <h2 className="sectionTitle">
+          Tools &amp; <em>stack</em>
+        </h2>
+        <p className="sectionSubtitle">
+          Everything I reach for to take a mobile product from blank repo to App Store &amp; Play Store release.
         </p>
       </div>
 
-      <div className={styles.skillsGrid}>
-        {skillsData.map((category, categoryIndex) => (
-          <div
-            key={categoryIndex}
-            className={styles.skillCategory}
+      <div className={styles.grid}>
+        {skillsData.map((group, idx) => (
+          <motion.div
+            key={group.category}
+            className={`${styles.card} ${styles[group.tone]}`}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.42, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h3 className={styles.categoryTitle}>{category.category}</h3>
-            <SkillList skills={category.skills} />
-          </div>
+            <div className={styles.cardTop}>
+              <span className={styles.num}>{group.num}</span>
+              <h3 className={styles.cardTitle}>{group.category}</h3>
+            </div>
+            <div className={styles.chips}>
+              {group.skills.map((skill) => (
+                <span key={skill}>{skill}</span>
+              ))}
+            </div>
+          </motion.div>
         ))}
-      </div>
-
-      <div className={styles.statsSection}>
-        <div className={styles.statCard}>
-          <div className={styles.statNumber}>5</div>
-          <div className={styles.statLabel}>Years Experience</div>
-        </div>
-        <div className={styles.statCard}>
-          <div className={styles.statNumber}>13</div>
-          <div className={styles.statLabel}>Live Projects</div>
-        </div>
-        <div className={styles.statCard}>
-          <div className={styles.statNumber}>54</div>
-          <div className={styles.statLabel}>Tech Stack</div>
-        </div>
-        <div className={styles.statCard}>
-          <div className={styles.statNumber}>100%</div>
-          <div className={styles.statLabel}>Success Rate</div>
-        </div>
       </div>
     </section>
   );

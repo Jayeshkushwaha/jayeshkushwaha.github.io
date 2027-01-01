@@ -1,0 +1,634 @@
+/* ═══ STATEMENT (Scroll-linked Word-by-Word Reveal) ═══ */
+.statement {
+  padding: clamp(68px, 11vw, 130px) 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: center;
+}
+
+.statementInner {
+  max-width: 960px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.statementEyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.statementText {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.8vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.26;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.16em 0.26em;
+}
+
+.revealWord {
+  display: inline-block;
+  will-change: opacity, transform;
+}
+
+.revealAccent {
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* ═══ BENTO ═══ */
+.bentoSec {
+  width: 100%;
+  padding: 20px 0 64px;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.bentoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Mouse-tracking Spotlight Glow */
+.spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(224, 122, 82, 0.14),
+      transparent 55%);
+  z-index: 0;
+}
+
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+.spotlight>* {
+  position: relative;
+  z-index: 1;
+}
+
+.bentoCard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.bentoCard h3 {
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  color: var(--ink);
+  line-height: 1.18;
+}
+
+.bentoLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted-2);
+}
+
+.bentoNote {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.impactList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.impactRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.impactRow strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.okIcon {
+  color: var(--ok);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.impactCard {
+  background: linear-gradient(135deg, #e9f5ed 0%, #d8eedf 100%);
+  border-color: transparent;
+}
+
+[data-theme='dark'] .impactCard {
+  background: linear-gradient(135deg, #16291e 0%, #101d15 100%);
+}
+
+.impactCard .bentoLabel {
+  color: #2f5b3f;
+}
+
+[data-theme='dark'] .impactCard .bentoLabel {
+  color: #7ee29a;
+}
+
+.impactNumbers {
+  margin-top: auto;
+  padding-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.impactNumbers b {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #12321f;
+  font-variant-numeric: tabular-nums;
+}
+
+.impactNumbers span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: #365742;
+}
+
+[data-theme='dark'] .impactNumbers b {
+  color: #e9f5ed;
+}
+
+[data-theme='dark'] .impactNumbers span {
+  color: rgba(233, 245, 237, 0.72);
+}
+
+.nowCard {
+  background: #14140f;
+  color: #faf9f6;
+  border-color: rgba(255, 255, 255, 0.08);
+  min-height: 200px;
+}
+
+.nowCard .bentoLabel {
+  color: rgba(250, 249, 246, 0.56);
+}
+
+.liveDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5bd27f;
+  box-shadow: 0 0 0 4px rgba(91, 210, 127, 0.2);
+}
+
+.typedText {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #faf9f6;
+  margin-top: auto;
+  min-height: 3.4em;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  background: #ffb27a;
+  margin-left: 4px;
+  vertical-align: -0.1em;
+  animation: blinkCaret 1s steps(1) infinite;
+}
+
+@keyframes blinkCaret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.clockCard {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff3e6 0%, #fce9f1 100%);
+  border-color: transparent;
+}
+
+[data-theme='dark'] .clockCard {
+  background: linear-gradient(135deg, #271e1a 0%, #1d161b 100%);
+}
+
+.sunOrb {
+  position: absolute;
+  right: 26px;
+  top: 22px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe08a, #ff9e4a);
+  box-shadow: 0 0 54px 10px rgba(255, 170, 90, 0.45);
+  pointer-events: none;
+}
+
+.clockTime {
+  position: relative;
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-top: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.clockTime small {
+  font-family: var(--sans);
+  font-size: 0.3em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-left: 10px;
+}
+
+.resumeCard {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f6f2eb 0%, #ede6da 100%);
+  color: var(--ink);
+  border-color: var(--rule);
+  min-height: 250px;
+}
+
+[data-theme='dark'] .resumeCard {
+  background: linear-gradient(145deg, #23201a 0%, #191712 100%);
+}
+
+.resumeCard h3 em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.resumeCard .bentoNote {
+  max-width: 22ch;
+}
+
+.cvSheet {
+  position: absolute;
+  right: -14px;
+  bottom: -22px;
+  width: 118px;
+  height: 154px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 13px 12px;
+  transform: rotate(-10deg);
+  border: 1px solid rgba(20, 20, 15, 0.08);
+  box-shadow: 0 20px 38px -14px rgba(20, 20, 15, 0.34);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resumeCard:hover .cvSheet {
+  transform: rotate(-3deg) translate(-4px, -12px);
+  box-shadow: 0 26px 46px -14px rgba(20, 20, 15, 0.4);
+}
+
+.cvHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cvDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.cvNameBar {
+  height: 7px;
+  flex: 1;
+  border-radius: 3px;
+  background: #14140f;
+}
+
+.cvSub {
+  display: block;
+  width: 64%;
+  height: 4px;
+  border-radius: 2px;
+  background: #c8c2b8;
+}
+
+.cvDivider {
+  height: 1px;
+  background: #ede9e2;
+  margin: 2px 0;
+}
+
+.cvSheet>i {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: #e5e0d7;
+}
+
+.cvSheet>i.cvShort {
+  width: 58%;
+}
+
+.cvSheet>i.cvMed {
+  width: 80%;
+}
+
+.resumeCard .bentoLabel,
+.resumeCard h3,
+.resumeCard .bentoNote,
+.resumeCard .dlBtn {
+  position: relative;
+  z-index: 2;
+}
+
+.dlBtn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--paper);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.dlBtn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.toolkitCard {
+  background: linear-gradient(135deg, #faf8f4 0%, #f2ede3 100%);
+  border-color: var(--rule);
+  gap: 22px;
+}
+
+[data-theme='dark'] .toolkitCard {
+  background: linear-gradient(135deg, #1e1c18 0%, #171512 100%);
+}
+
+.tkTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tkCount {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tkGroups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.tkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule-soft);
+}
+
+.tkGroupTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.tkGroupTitle svg {
+  color: var(--accent);
+}
+
+.miniPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.miniPills span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border: 1px solid var(--rule-soft);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.miniPills span:hover {
+  transform: translateY(-2px);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+@media (min-width: 820px) {
+  .tkGroups {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ═══ PROCESS ═══ */
+.processSec {
+  width: 100%;
+  padding: 20px 0 64px;
+}
+
+.processGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stepCard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepNum {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.stepPhase {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.artifact {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.artifactTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.artifact code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.stepCard h3 {
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  color: var(--ink);
+}
+
+.stepCard p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+  flex: 1;
+}
+
+.stepTag {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (max-width: 520px) {
+  .impactNumbers {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .clockTime {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .bentoGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .span2 {
+    grid-column: span 2;
+  }
+
+  .span3 {
+    grid-column: span 3;
+  }
+
+  .processGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1060px) {
+  .processGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

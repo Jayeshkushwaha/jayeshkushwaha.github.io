@@ -7,20 +7,15 @@ function ScrollToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      const scrollTop = window.pageYOffset;
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const progress = (scrollTop / docHeight) * 100;
-      
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
       setScrollProgress(progress);
-      
-      if (scrollTop > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(scrollTop > 300);
     };
 
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     toggleVisibility();
 
     return () => window.removeEventListener('scroll', toggleVisibility);
@@ -33,38 +28,39 @@ function ScrollToTop() {
     });
   };
 
+  if (!isVisible) return null;
+
   return (
-    <>
-      {isVisible && (
-        <button
-          onClick={scrollToTop}
-          className={styles.scrollToTop}
-          aria-label="Scroll to top"
+    <button
+      type="button"
+      onClick={scrollToTop}
+      className={styles.scrollToTop}
+      aria-label="Scroll to top"
+      title="Back to top"
+    >
+      <div
+        className={styles.progressRing}
+        style={{
+          background: `conic-gradient(var(--accent) ${scrollProgress}%, var(--rule) ${scrollProgress}%)`
+        }}
+      />
+      <div className={styles.innerButton}>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={styles.arrow}
+          aria-hidden="true"
         >
-          <div 
-            className={styles.progressRing}
-            style={{
-              background: `conic-gradient(var(--btn-color) ${scrollProgress}%, transparent ${scrollProgress}%)`
-            }}
-          />
-          <div className={styles.innerButton}>
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className={styles.arrow}
-            >
-              <polyline points="18 15 12 9 6 15"></polyline>
-            </svg>
-          </div>
-        </button>
-      )}
-    </>
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </div>
+    </button>
   );
 }
 

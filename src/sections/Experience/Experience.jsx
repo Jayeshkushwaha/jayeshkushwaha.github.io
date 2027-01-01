@@ -1,61 +1,92 @@
 import styles from './ExperienceStyles.module.css';
 import ExperienceCard from '../../common/ExperienceCard';
+import techugoLogo from '../../assets/companies/techugo.svg';
+import spaceoLogo from '../../assets/companies/spaceo.png';
+import elsnerLogo from '../../assets/companies/elsner.svg';
+import peerbitsLogo from '../../assets/companies/peerbits.png';
+import ecosmobLogo from '../../assets/companies/ecosmob.png';
 
 function Experience() {
   const experiences = [
     {
-      link: "https://www.techugo.com/",
-      company: "techugo",
-      role: "Software Developer",
-      duration: "Nov 2025 - Present",
-      description: "Working on AI-powered mobile applications using React Native. Building scalable features, integrating APIs, and implementing real-time functionalities. Delivering high-performance production-ready apps with focus on seamless user experience. Utilizing Cursor AI and modern tooling for improved development efficiency.",
-      highlights: ["React Native", "AI-Powered Apps", "Cursor AI"]
+      link: 'https://www.techugo.com/',
+      company: 'Techugo',
+      logo: techugoLogo,
+      wideLogo: true,
+      role: 'Software Developer',
+      duration: 'Nov 2025 — Present',
+      description:
+        'Building AI-powered React Native & TypeScript apps (Nuvani, Gilligans, Match Geni, The Actors League, Domino & Mock Warrior). Shipping real-time chat/calls, VisionCamera, IAP, Stripe & Razorpay integrations.',
+      highlights: ['React Native', 'AI Apps', 'VisionCamera', 'Stripe & Razorpay'],
     },
     {
-      link: "https://www.spaceotechnologies.com/",
-      company: "Space-O Technologies",
-      role: "Software Engineer",
-      duration: "Apr 2025 - Aug 2025",
-      description: "Worked on an existing project originally built using a low-code/no-code platform like Bolt ai. Enhancing the application by adding new features and bug fixes using Cursor & Claude Code to improve performance and user experience.",
-      highlights: ["Low-code/No-code", "AI-Assisted Development", "Performance Enhancement"]
+      link: 'https://www.spaceotechnologies.com/',
+      company: 'Space-O Technologies',
+      logo: spaceoLogo,
+      role: 'Software Engineer',
+      duration: 'Apr 2025 — Aug 2025',
+      description:
+        'Enhanced Athena Flowers e-commerce mobile app originally scaffolded with Bolt AI. Delivered new features, bug fixes, and UX polish using Cursor AI & Claude Code.',
+      highlights: ['E-commerce', 'Cursor AI', 'Claude Code'],
     },
     {
-      link: "https://www.elsner.com/",
-      company: "Elsner Technologies Pvt. Ltd.",
-      role: "Associate Software Developer",
-      duration: "July 2024 - January 2025",
-      description: "Worked on existing projects at Builder.ai. Focused on providing seamless user experiences and improving app performance to meet unique client needs. Part of a team constantly pushing boundaries of innovation in mobile app development.",
-      highlights: ["Builder.ai Experience", "Performance Optimization", "User Experience"]
+      link: 'https://www.elsner.com/',
+      company: 'Elsner Technologies Pvt. Ltd.',
+      logo: elsnerLogo,
+      wideLogo: true,
+      role: 'Associate Software Developer',
+      duration: 'Jul 2024 — Jan 2025',
+      description:
+        'Contributed to live Builder.ai products including Xtraplayer, MYNE, and Secure2Go. Focused on WebSockets, fintech integrations, and performance optimization.',
+      highlights: ['Builder.ai', 'WebSockets', 'FinTech'],
     },
     {
-      link: "https://www.peerbits.com/",
-      company: "Peerbits",
-      role: "Software Engineer",
-      duration: "February 2023 - May 2024",
-      description: "Successfully developed Yelowsoft POS project from start to finish. Demonstrated strong initiative, problem-solving skills, and effective task prioritization. Expertise in debugging and troubleshooting resulted in improved product stability.",
-      highlights: ["Solo Development", "Full Project Lifecycle", "Product Stability"]
+      link: 'https://www.peerbits.com/',
+      company: 'Peerbits',
+      logo: peerbitsLogo,
+      role: 'Software Developer',
+      duration: 'Feb 2023 — May 2024',
+      description:
+        'Solo-developed Yelowsoft POS from scratch for the food industry and contributed to ride-hailing apps Novo Cabs & an2 Cabs. Owned debugging, stability & core flows.',
+      highlights: ['Solo Build', 'Ride-Hailing', 'POS'],
     },
     {
-      link: "https://www.ecosmob.com/",
-      company: "Ecosmob Technologies",
-      role: "Software Engineer",
-      duration: "January 2022 - January 2023",
-      description: "Developed cross-platform applications using React Native for Android and iOS. Experienced in integrating APIs using RESTful architectures and designing screen layouts to deliver seamless user experience.",
-      highlights: ["Cross-Platform Development", "API Integration", "UI/UX Design"]
-    }
+      link: 'https://www.ecosmob.com/',
+      company: 'Ecosmob Technologies',
+      logo: ecosmobLogo,
+      role: 'Software Engineer',
+      duration: 'Jan 2022 — Jan 2023',
+      description:
+        'Developed cross-platform Android & iOS applications using React Native, including PolEasy insurance app. Designed responsive UI layouts and integrated RESTful APIs.',
+      highlights: ['Cross-Platform', 'REST APIs', 'UI/UX'],
+    },
   ];
 
   return (
-    <section id="experience" className={styles.container}>
-      <h1 className="sectionTitle">Experience</h1>
-      <div className={styles.projectsContainer}>
-        {experiences.map((exp, index) => (
+    <section id="experience" className={styles.section}>
+      <div className="sectionHeader">
+        <span className="sectionEyebrow">Experience · 2022 — Present</span>
+        <h2 className="sectionTitle">
+          Where I've <em>worked</em>
+        </h2>
+        <p className="sectionSubtitle">
+          Five+ years partnering with product teams and agencies to ship reliable mobile software.
+        </p>
+      </div>
+
+      <div className={styles.list}>
+        {experiences.map((exp, idx) => (
           <ExperienceCard
-            key={index}
+            key={exp.company}
+            index={String(idx + 1).padStart(2, '0')}
             link={exp.link}
-            h3={exp.company}
-            h2={exp.duration}
-            p={exp.description}
+            company={exp.company}
+            logo={exp.logo}
+            wideLogo={exp.wideLogo}
+            role={exp.role}
+            duration={exp.duration}
+            description={exp.description}
+            highlights={exp.highlights}
           />
         ))}
       </div>

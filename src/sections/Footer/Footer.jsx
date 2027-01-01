@@ -1,78 +1,75 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Github, Linkedin, Mail, ArrowUpRight, Copy, Check } from 'lucide-react';
 import styles from './FooterStyles.module.css';
-import githubLight from '../../assets/github-light.svg';
-import githubDark from '../../assets/github-dark.svg';
-import emailLight from '../../assets/email-light.svg';
-import emailDark from '../../assets/email-dark.svg';
-import linkedinLight from '../../assets/linkedin-light.svg';
-import linkedinDark from '../../assets/linkedin-dark.svg';
-import { useTheme } from '../../common/ThemeContext';
+
+const EMAIL = 'jayeshkushwaha2000@gmail.com';
 
 function Footer() {
-  const { theme } = useTheme();
+  const [copied, setCopied] = useState(false);
 
-  const githubIcon = theme === 'light' ? githubLight : githubDark;
-  const emailIcon = theme === 'light' ? emailLight : emailDark;
-  const linkedinIcon = theme === 'light' ? linkedinLight : linkedinDark;
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Fallback if clipboard API unavailable
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
 
   return (
-    <footer id="footer" className={styles.container}>
-      <div className={styles.footerContent}>
-        <div className={styles.footerInfo}>
-          <h3 style={{
-            fontSize: '1.5rem',
-            fontWeight: '700',
-            marginBottom: 'var(--spacing-md)',
-            background: 'var(--gradient-primary)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text'
-          }}>
-            Jayesh Kushwaha
-          </h3>
-          <p className={styles.footerText}>
-            Passionate React Native Developer creating innovative mobile solutions.
-            Let's build something amazing together!
-          </p>
-          <div className={styles.socialLinks}>
+    <footer id="footer" className={styles.footer}>
+      <div className={styles.card}>
+        <span className="sectionEyebrow">Let's talk</span>
+        <h2 className={styles.heading}>
+          Have a mobile app idea? <em>Let's build it.</em>
+        </h2>
+        <p className={styles.sub}>
+          Open to senior React Native opportunities, AI-powered mobile apps, and end-to-end product builds.
+        </p>
+
+        <div className={styles.actions}>
+          <a href={`mailto:${EMAIL}`} className={styles.mailBtn}>
+            <Mail size={17} />
+            <span>{EMAIL}</span>
+            <ArrowUpRight size={16} />
+          </a>
+
+          <button
+            type="button"
+            onClick={handleCopy}
+            className={styles.copyBtn}
+            aria-label="Copy email address"
+          >
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+            <span>{copied ? 'Copied!' : 'Copy email'}</span>
+          </button>
+
+          <div className={styles.socials}>
             <a
               href="https://www.linkedin.com/in/jayesh-kushwaha/"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.socialLink}
               aria-label="LinkedIn"
             >
-              <img src={linkedinIcon} alt="LinkedIn" />
+              <Linkedin size={18} />
             </a>
             <a
               href="https://github.com/Jayeshkushwaha"
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.socialLink}
               aria-label="GitHub"
             >
-              <img src={githubIcon} alt="GitHub" />
-            </a>
-            <a
-              href="mailto:jayeshkushwaha2000@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.socialLink}
-              aria-label="Email"
-            >
-              <img src={emailIcon} alt="Email" />
+              <Github size={18} />
             </a>
           </div>
         </div>
       </div>
 
-      <div className={styles.copyright}>
-        <p className={styles.copyrightText}>
-          &copy; {new Date().getFullYear()} Jayesh Kushwaha. All rights reserved.
-        </p>
-        {/* <p className={styles.copyrightText}>
-          Made with <span className={styles.heart}>❤</span> using React
-        </p> */}
+      <div className={styles.bottom}>
+        <span>© {new Date().getFullYear()} Jayesh Kushwaha</span>
+        <span>Built with React · Ahmedabad, India</span>
       </div>
     </footer>
   );
