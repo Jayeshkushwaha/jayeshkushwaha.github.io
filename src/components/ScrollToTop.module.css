@@ -12,15 +12,29 @@
   align-items: center;
   justify-content: center;
   box-shadow: var(--shadow-card);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, opacity 0.2s ease, box-shadow 0.25s ease;
   z-index: 90;
   padding: 0;
+  will-change: transform, opacity;
+}
+
+.visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.9);
+  pointer-events: none;
 }
 
 .progressRing {
   position: absolute;
   inset: -3px;
   border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--scroll-pct, 0%), var(--rule) var(--scroll-pct, 0%));
 }
 
 .innerButton {

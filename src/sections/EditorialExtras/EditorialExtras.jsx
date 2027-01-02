@@ -185,6 +185,56 @@ function RevealWord({ word, range, progress }) {
 
 function StatementSection() {
   const ref = useRef(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(max-width: 768px)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const mq = window.matchMedia('(max-width: 768px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    if (mq.addEventListener) {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+    mq.addListener(onChange);
+    return () => mq.removeListener(onChange);
+  }, []);
+
+  if (isMobile) {
+    return (
+      <section ref={ref} className={styles.statement} aria-label="Engineering philosophy">
+        <div className={styles.statementInner}>
+          <span className={styles.statementEyebrow}>— Philosophy · 5+ Years in Production</span>
+          <motion.p
+            className={styles.statementText}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {STATEMENT_WORDS.map((word, idx) => (
+              <span
+                key={`${word.text}-${idx}`}
+                className={`${styles.revealWord} ${word.accent ? styles.revealAccent : ''}`}
+              >
+                {word.text}
+              </span>
+            ))}
+          </motion.p>
+        </div>
+      </section>
+    );
+  }
+
+  return <DesktopStatementSection />;
+}
+
+function DesktopStatementSection() {
+  const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start 0.85', 'end 0.4'],

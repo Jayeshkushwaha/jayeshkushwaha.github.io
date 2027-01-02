@@ -37,6 +37,7 @@
   overflow: hidden;
   box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.12) inset, 0 36px 70px -36px rgba(20, 20, 15, 0.55);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
+  contain: layout style;
 }
 
 .featuredCard:hover {
@@ -773,6 +774,46 @@
 
   .previewPane {
     display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .featuredCard {
+    box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.12) inset, 0 18px 36px -22px rgba(20, 20, 15, 0.42);
+  }
+  .wins span {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .realShotFrame,
+  .phoneMockup {
+    box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@media (hover: none) {
+  .featuredCard:hover {
+    transform: none;
+  }
+  .featuredCard:hover .phoneMockup,
+  .featuredCard:hover .realShotFrame {
+    transform: none;
+  }
+  .indexRow:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .indexRow {
+    grid-template-columns: 24px 38px 1fr auto;
+    gap: 10px;
+    padding: 14px 6px;
+  }
+  .rowIcon {
+    width: 36px;
+    height: 36px;
   }
 }
 

@@ -4,7 +4,7 @@
   z-index: 100;
   width: 100%;
   padding: 16px 0;
-  transition: all 0.25s ease;
+  transform: translateZ(0);
 }
 
 .inner {
@@ -125,6 +125,18 @@
 @media (min-width: 720px) {
   .links {
     display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav {
+    padding: 12px 0;
+  }
+  .inner {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--rule);
   }
 }
 

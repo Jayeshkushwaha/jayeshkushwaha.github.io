@@ -9,6 +9,7 @@
   transform-origin: 0% 50%;
   z-index: 200;
   pointer-events: none;
+  will-change: transform;
 }
 
 /* Infinite kinetic marquee strip */
@@ -21,6 +22,7 @@
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   background: var(--paper-2);
+  contain: layout paint;
 }
 
 .marqueeTrack {
@@ -29,6 +31,8 @@
   width: max-content;
   gap: 34px;
   animation: scrollMarquee 28s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .marqueeWrap:hover .marqueeTrack {
@@ -54,10 +58,10 @@
 
 @keyframes scrollMarquee {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 

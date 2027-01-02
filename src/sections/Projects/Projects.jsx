@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Clock, ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './ProjectsStyles.module.css';
@@ -164,19 +164,35 @@ const CATEGORIES = [
 function AutoSlideShot({ logo, title, shots = [] }) {
   const slides = [{ type: 'logo', src: logo }, ...shots.map((s) => ({ type: 'shot', src: s }))];
   const [idx, setIdx] = useState(0);
+  const [inView, setInView] = useState(false);
+  const wrapRef = useRef(null);
 
   useEffect(() => {
-    if (slides.length <= 1) return undefined;
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (slides.length <= 1 || !inView) return undefined;
     const timer = setTimeout(() => {
       setIdx((prev) => (prev + 1) % slides.length);
     }, 3200);
     return () => clearTimeout(timer);
-  }, [idx, slides.length]);
+  }, [idx, slides.length, inView]);
 
   const current = slides[idx % slides.length];
 
   return (
-    <div className={styles.autoGallery}>
+    <div ref={wrapRef} className={styles.autoGallery}>
       <div className={styles.realShotFrame}>
         <AnimatePresence mode="wait">
           {current.type === 'logo' ? (
@@ -250,6 +266,24 @@ function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [hoveredIdx, setHoveredIdx] = useState(0);
   const [shotIdx, setShotIdx] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(min-width: 900px)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const mq = window.matchMedia('(min-width: 900px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    if (mq.addEventListener) {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+    mq.addListener(onChange);
+    return () => mq.removeListener(onChange);
+  }, []);
 
   const moreProjects = useMemo(
     () => [
@@ -385,6 +419,7 @@ function Projects() {
   }, [previewProject]);
 
   useEffect(() => {
+    if (!isDesktop) return undefined;
     const urls = [
       ...FEATURED.flatMap((p) => [p.src, ...(p.screenshots || [])]),
       ...moreProjects.flatMap((p) => [p.src, ...(p.screenshots || [])]),
@@ -395,15 +430,16 @@ function Projects() {
       img.decoding = 'async';
       img.src = src;
     });
-  }, [moreProjects]);
+    return undefined;
+  }, [moreProjects, isDesktop]);
 
   useEffect(() => {
-    if (previewSlides.length <= 1) return undefined;
+    if (!isDesktop || previewSlides.length <= 1) return undefined;
     const timer = setTimeout(() => {
       setShotIdx((prev) => (prev + 1) % previewSlides.length);
     }, 3200);
     return () => clearTimeout(timer);
-  }, [shotIdx, previewSlides.length, activeIndex]);
+  }, [shotIdx, previewSlides.length, activeIndex, isDesktop]);
 
   return (
     <section id="projects" className={styles.section}>
@@ -437,7 +473,7 @@ function Projects() {
             >
               <div className={styles.cardTxt}>
                 <div className={styles.cardTop}>
-                  <img src={item.src} alt="" className={styles.miniIcon} />
+                  <img src={item.src} alt="" className={styles.miniIcon} loading="lazy" decoding="async" />
                   <span>{item.meta}</span>
                 </div>
                 <h3>{item.title}</h3>
@@ -481,7 +517,7 @@ function Projects() {
                   <div className={styles.phoneMockup}>
                     <div className={styles.phoneIsland} />
                     <div className={styles.phoneScreen}>
-                      <img src={item.src} alt={`${item.title} preview`} loading="lazy" />
+                      <img src={item.src} alt={`${item.title} preview`} loading="lazy" decoding="async" />
                       <span className={styles.phoneTitle}>{item.title}</span>
                     </div>
                   </div>
@@ -544,7 +580,7 @@ function Projects() {
                   className={`${styles.indexRow} ${isActive ? styles.indexRowActive : ''}`}
                 >
                   <span className={styles.indexNum}>{num}</span>
-                  <img src={project.src} alt="" className={styles.rowIcon} />
+                  <img src={project.src} alt="" className={styles.rowIcon} loading="lazy" decoding="async" />
                   <div className={styles.rowText}>
                     <h4>{project.h3}</h4>
                     <span className={styles.rowMeta}>{project.category}</span>

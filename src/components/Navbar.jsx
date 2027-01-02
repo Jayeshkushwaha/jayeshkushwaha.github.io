@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../common/ThemeContext';
-import profileImage from '../assets/IMG_1711.png';
+import profileImage from '../assets/avatar-thumb.jpg';
 import styles from './Navbar.module.css';
 
 function Navbar() {

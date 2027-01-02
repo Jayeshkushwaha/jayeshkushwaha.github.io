@@ -632,3 +632,23 @@
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+@media (max-width: 768px) {
+  .revealWord {
+    will-change: auto;
+  }
+  .sunOrb {
+    box-shadow: 0 0 26px 4px rgba(255, 170, 90, 0.35);
+  }
+}
+
+@media (hover: none) {
+  .spotlight::before {
+    display: none;
+  }
+  .bentoCard:hover,
+  .stepCard:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

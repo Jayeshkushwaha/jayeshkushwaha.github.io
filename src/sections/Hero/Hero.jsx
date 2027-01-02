@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Download, ArrowDownRight, Github, Linkedin, Mail } from 'lucide-react';
 import styles from './HeroStyles.module.css';
 import CV from '../../assets/JayeshKushwaha_ReactNative_5YOE.pdf';
-import profileImage from '../../assets/IMG_1711.png';
+import profileImage from '../../assets/avatar-thumb.jpg';
 import nuvani from '../../assets/nuvani.png';
 import gilligans from '../../assets/gilligans.png';
 import matchgeni from '../../assets/matchgeni.png';
@@ -60,6 +60,9 @@ function Hero() {
                 : profileImage
             }
             alt="Jayesh Kushwaha"
+            width="58"
+            height="58"
+            decoding="async"
             onError={() => setImageError(true)}
           />
           <span>
@@ -173,7 +176,7 @@ function Hero() {
               className={`${styles.sc} ${card.wide ? styles.scWide : ''} ${card.dark ? styles.scDark : ''}`}
               style={{ '--r': card.rot, background: card.bg }}
             >
-              <img src={card.src} alt={card.label} decoding="async" />
+              <img src={card.src} alt={card.label} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
               <span className={styles.scTag}>{card.label}</span>
             </a>
           ))}
