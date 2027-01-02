@@ -193,6 +193,31 @@
   gap: 14px;
 }
 
+.galleryStage {
+  position: relative;
+  width: 230px;
+  height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stageItem {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.stageActive {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
 .realShot {
   height: 410px;
   width: auto;

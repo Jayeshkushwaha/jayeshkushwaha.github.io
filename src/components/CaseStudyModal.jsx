@@ -123,42 +123,43 @@ function CaseStudyModal({ project, onClose }) {
             <div className={styles.right} style={{ background: project.modalBg }}>
               {hasShots ? (
                 <div className={styles.galleryWrap}>
-                  <AnimatePresence mode="wait">
-                    {slides[slide % slides.length].type === 'logo' ? (
-                      <motion.div
-                        key="modal-logo"
-                        className={styles.phone}
-                        initial={{ opacity: 0, x: 18 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -18 }}
-                        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      >
-                        <div className={styles.island} />
-                        <div className={styles.screen}>
-                          <img
-                            src={project.src}
-                            alt={`${project.title} logo`}
-                            className={`${styles.screenImg} ${project.themeClass === 'cardDark' ? styles.screenImgWide : ''}`}
-                          />
-                          <div className={styles.screenCaption}>
-                            <strong>{project.title}</strong>
-                            <span>{project.screenSub || 'React Native App'}</span>
+                  <div className={styles.galleryStage}>
+                    {slides.map((s, sIdx) => {
+                      const isActive = (slide % slides.length) === sIdx;
+                      return s.type === 'logo' ? (
+                        <div
+                          key="modal-logo"
+                          className={`${styles.phone} ${styles.stageItem} ${isActive ? styles.stageActive : ''}`}
+                          aria-hidden={!isActive}
+                        >
+                          <div className={styles.island} />
+                          <div className={styles.screen}>
+                            <img
+                              src={project.src}
+                              alt={`${project.title} logo`}
+                              className={`${styles.screenImg} ${project.themeClass === 'cardDark' ? styles.screenImgWide : ''}`}
+                              loading="eager"
+                              decoding="sync"
+                            />
+                            <div className={styles.screenCaption}>
+                              <strong>{project.title}</strong>
+                              <span>{project.screenSub || 'React Native App'}</span>
+                            </div>
                           </div>
                         </div>
-                      </motion.div>
-                    ) : (
-                      <motion.img
-                        key={`modal-shot-${slide % slides.length}`}
-                        src={slides[slide % slides.length].src}
-                        alt={`${project.title} screenshot ${slide % slides.length}`}
-                        className={styles.realShot}
-                        initial={{ opacity: 0, x: 18 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -18 }}
-                        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                      />
-                    )}
-                  </AnimatePresence>
+                      ) : (
+                        <img
+                          key={`modal-shot-${sIdx}`}
+                          src={s.src}
+                          alt={`${project.title} screenshot ${sIdx}`}
+                          className={`${styles.realShot} ${styles.stageItem} ${isActive ? styles.stageActive : ''}`}
+                          loading="eager"
+                          decoding="sync"
+                          aria-hidden={!isActive}
+                        />
+                      );
+                    })}
+                  </div>
                   <div className={styles.galleryNav}>
                     <button
                       type="button"

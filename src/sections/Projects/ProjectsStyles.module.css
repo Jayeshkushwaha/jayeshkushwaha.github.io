@@ -316,6 +316,43 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.slideActive {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.previewStack {
+  position: relative;
+  width: 176px;
+  height: 292px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previewStackWide {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stackItem {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }

@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, Clock, ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './ProjectsStyles.module.css';
 import freshBurger from '../../assets/fresh-burger.png';
@@ -189,39 +189,35 @@ function AutoSlideShot({ logo, title, shots = [] }) {
     return () => clearTimeout(timer);
   }, [idx, slides.length, inView]);
 
-  const current = slides[idx % slides.length];
+  const activeSlide = idx % slides.length;
 
   return (
     <div ref={wrapRef} className={styles.autoGallery}>
       <div className={styles.realShotFrame}>
-        <AnimatePresence initial={false}>
-          {current.type === 'logo' ? (
-            <motion.div
+        {slides.map((s, sIdx) => {
+          const isActive = sIdx === activeSlide;
+          return s.type === 'logo' ? (
+            <div
               key="logo"
-              className={`${styles.logoSlide} ${styles.slideLayer}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, ease: 'easeInOut' }}
+              className={`${styles.logoSlide} ${styles.slideLayer} ${isActive ? styles.slideActive : ''}`}
+              aria-hidden={!isActive}
             >
               <div className={styles.phoneIsland} />
-              <img src={current.src} alt={`${title} logo`} className={styles.logoSlideImg} decoding="async" />
+              <img src={s.src} alt={`${title} logo`} className={styles.logoSlideImg} loading="eager" decoding="sync" />
               <span className={styles.phoneTitle}>{title}</span>
-            </motion.div>
+            </div>
           ) : (
-            <motion.img
-              key={`shot-${idx}`}
-              src={current.src}
-              alt={`${title} screenshot ${idx}`}
-              className={`${styles.realShotAutoImg} ${styles.slideLayer}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, ease: 'easeInOut' }}
-              decoding="async"
+            <img
+              key={`shot-${sIdx}`}
+              src={s.src}
+              alt={`${title} screenshot ${sIdx}`}
+              className={`${styles.realShotAutoImg} ${styles.slideLayer} ${isActive ? styles.slideActive : ''}`}
+              loading="eager"
+              decoding="sync"
+              aria-hidden={!isActive}
             />
-          )}
-        </AnimatePresence>
+          );
+        })}
       </div>
 
       {slides.length > 1 && (
@@ -615,31 +611,34 @@ function Projects() {
                 >
                   {previewSlides.length > 1 ? (
                     <div className={styles.previewShotWrap}>
-                      {previewSlides[shotIdx % previewSlides.length].type === 'logo' ? (
-                        <motion.div
-                          key="preview-logo"
-                          className={styles.previewPhone}
-                          initial={{ opacity: 0.5, x: 10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                        >
-                          <div className={styles.previewIsland} />
-                          <div className={styles.previewScreen}>
-                            <img src={previewProject.src} alt={`${previewProject.h3} logo`} />
-                            <span className={styles.previewAppName}>{previewProject.h3}</span>
-                          </div>
-                        </motion.div>
-                      ) : (
-                        <motion.img
-                          key={`preview-shot-${shotIdx % previewSlides.length}`}
-                          src={previewSlides[shotIdx % previewSlides.length].src}
-                          alt={`${previewProject.h3} screenshot`}
-                          className={previewProject.landscapeShot ? styles.previewShotWide : styles.previewShotImg}
-                          initial={{ opacity: 0.5, x: 10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                        />
-                      )}
+                      <div className={previewProject.landscapeShot ? styles.previewStackWide : styles.previewStack}>
+                        {previewSlides.map((s, sIdx) => {
+                          const isActive = (shotIdx % previewSlides.length) === sIdx;
+                          return s.type === 'logo' ? (
+                            <div
+                              key="preview-logo"
+                              className={`${styles.previewPhone} ${styles.stackItem} ${isActive ? styles.slideActive : ''}`}
+                              aria-hidden={!isActive}
+                            >
+                              <div className={styles.previewIsland} />
+                              <div className={styles.previewScreen}>
+                                <img src={previewProject.src} alt={`${previewProject.h3} logo`} loading="eager" decoding="sync" />
+                                <span className={styles.previewAppName}>{previewProject.h3}</span>
+                              </div>
+                            </div>
+                          ) : (
+                            <img
+                              key={`preview-shot-${sIdx}`}
+                              src={s.src}
+                              alt={`${previewProject.h3} screenshot`}
+                              className={`${previewProject.landscapeShot ? styles.previewShotWide : styles.previewShotImg} ${styles.stackItem} ${isActive ? styles.slideActive : ''}`}
+                              loading="eager"
+                              decoding="sync"
+                              aria-hidden={!isActive}
+                            />
+                          );
+                        })}
+                      </div>
                       <div className={styles.featuredSlideNav}>
                         <button
                           type="button"
