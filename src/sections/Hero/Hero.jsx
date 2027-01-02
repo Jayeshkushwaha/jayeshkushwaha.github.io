@@ -176,7 +176,7 @@ function Hero() {
               className={`${styles.sc} ${card.wide ? styles.scWide : ''} ${card.dark ? styles.scDark : ''}`}
               style={{ '--r': card.rot, background: card.bg }}
             >
-              <img src={card.src} alt={card.label} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" />
+              <img src={card.src} alt={card.label} loading="eager" decoding="async" />
               <span className={styles.scTag}>{card.label}</span>
             </a>
           ))}

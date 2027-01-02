@@ -112,16 +112,12 @@ function SpotlightCard({ className = '', children }) {
   };
 
   return (
-    <motion.div
+    <div
       className={`${styles.bentoCard} ${styles.spotlight} ${className}`}
       onMouseMove={handleMove}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.4 }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -407,16 +403,12 @@ function EditorialExtras() {
         </div>
 
         <div className={styles.processGrid}>
-          {PROCESS_STEPS.map((step, idx) => {
+          {PROCESS_STEPS.map((step) => {
             const Icon = step.icon;
             return (
-              <motion.article
+              <article
                 key={step.num}
                 className={styles.stepCard}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
               >
                 <div className={styles.stepHead}>
                   <span className={styles.stepNum}>{step.num}</span>
@@ -434,7 +426,7 @@ function EditorialExtras() {
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
                 <span className={styles.stepTag}>{step.tag}</span>
-              </motion.article>
+              </article>
             );
           })}
         </div>

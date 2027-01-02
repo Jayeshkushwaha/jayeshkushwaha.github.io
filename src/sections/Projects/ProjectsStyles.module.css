@@ -37,7 +37,9 @@
   overflow: hidden;
   box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.12) inset, 0 36px 70px -36px rgba(20, 20, 15, 0.55);
   transition: transform 0.35s ease, box-shadow 0.35s ease;
-  contain: layout style;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
 .featuredCard:hover {
@@ -295,15 +297,27 @@
 }
 
 .realShotFrame {
+  position: relative;
   width: 224px;
   height: 410px;
   border-radius: 34px;
   overflow: hidden;
   border: 1px solid rgba(232, 201, 122, 0.35);
   box-shadow: 0 32px 64px -20px rgba(0, 0, 0, 0.72);
-  transform: rotate(3deg);
+  transform: rotate(3deg) translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   background: #0c0b10;
+}
+
+.slideLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .featuredCard:hover .realShotFrame {
@@ -794,11 +808,11 @@
 
 @media (hover: none) {
   .featuredCard:hover {
-    transform: none;
+    transform: translateZ(0);
   }
   .featuredCard:hover .phoneMockup,
   .featuredCard:hover .realShotFrame {
-    transform: none;
+    transform: translateZ(0);
   }
   .indexRow:hover {
     transform: none;

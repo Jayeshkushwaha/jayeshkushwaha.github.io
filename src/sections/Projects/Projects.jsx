@@ -194,18 +194,18 @@ function AutoSlideShot({ logo, title, shots = [] }) {
   return (
     <div ref={wrapRef} className={styles.autoGallery}>
       <div className={styles.realShotFrame}>
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false}>
           {current.type === 'logo' ? (
             <motion.div
               key="logo"
-              className={styles.logoSlide}
-              initial={{ opacity: 0, x: 18 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -18 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className={`${styles.logoSlide} ${styles.slideLayer}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: 'easeInOut' }}
             >
               <div className={styles.phoneIsland} />
-              <img src={current.src} alt={`${title} logo`} className={styles.logoSlideImg} />
+              <img src={current.src} alt={`${title} logo`} className={styles.logoSlideImg} decoding="async" />
               <span className={styles.phoneTitle}>{title}</span>
             </motion.div>
           ) : (
@@ -213,11 +213,12 @@ function AutoSlideShot({ logo, title, shots = [] }) {
               key={`shot-${idx}`}
               src={current.src}
               alt={`${title} screenshot ${idx}`}
-              className={styles.realShotAutoImg}
-              initial={{ opacity: 0, x: 18 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -18 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className={`${styles.realShotAutoImg} ${styles.slideLayer}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: 'easeInOut' }}
+              decoding="async"
             />
           )}
         </AnimatePresence>
@@ -460,8 +461,8 @@ function Projects() {
             key={item.title}
             className={styles.stickySlot}
             style={{ '--stack-index': idx }}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={isDesktop ? { opacity: 0, y: 24 } : false}
+            whileInView={isDesktop ? { opacity: 1, y: 0 } : undefined}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
